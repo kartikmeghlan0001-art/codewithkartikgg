@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BCS-012 Basic Mathematics </title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #faf7f2;
+    --accent: #c0392b;
+    --gold: #b8860b;
+    --rule: #d4c5aa9;
+    --highlight: #fff9e6;
+    --step-bg: #f0ede8;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.75;
+    padding: 2rem 1rem;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    border-top: 4px solid var(--ink);
+    border-bottom: 4px solid var(--ink);
+    padding: 1.5rem 0;
+    margin-bottom: 2.5rem;
+  }
+  .header .exam-code {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    color: var(--ink);
+  }
+  .header .sub {
+    font-size: 0.95rem;
+    color: #555;
+    margin-top: 0.3rem;
+  }
+  .header .student-name {
+    width: 100%;
+    text-align: right;
+    font-size: 1.95rem;
+    color: #610a0a;
+    margin-top: 0.3rem;
+  }
+
+  /* Question block */
+  .question-block {
+    margin-bottom: 3rem;
+    border-left: 4px solid var(--gold);
+    padding-left: 1.5rem;
+  }
+  .q-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .q-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .q-title {
+    font-size: 1rem;
+    color: #555;
+    font-style: italic;
+    border-bottom: 1px dashed var(--rule);
+    padding-bottom: 0.2rem;
+    flex: 1;
+  }
+  .marks {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    background: var(--accent);
+    color: white;
+    padding: 0.1rem 0.5rem;
+    border-radius: 3px;
+  }
+
+  /* Steps */
+  .steps { list-style: none; padding: 0; }
+  .steps li {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+    align-items: flex-start;
+  }
+  .step-num {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    background: var(--step-bg);
+    border: 1px solid var(--rule);
+    color: var(--gold);
+    font-weight: 600;
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    margin-top: 0.2rem;
+    white-space: nowrap;
+  }
+
+  /* Math display */
+  .math {
+    font-family: var(--mono);
+    background: var(--highlight);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.9rem 1.2rem;
+    margin: 0.8rem 0;
+    overflow-x: auto;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    white-space: pre;
+  }
+  .result {
+    background: #e8f5e9;
+    border-left: 4px solid #2e7d32;
+    padding: 0.7rem 1rem;
+    margin-top: 0.7rem;
+    border-radius: 0 4px 4px 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .note {
+    font-style: italic;
+    font-size: 0.93rem;
+    color: #666;
+    margin-top: 0.4rem;
+  }
+
+  /* Matrix styling */
+  .matrix-wrap {
+    overflow-x: auto;
+    margin: 0.8rem 0;
+  }
+  table.matrix {
+    border-collapse: collapse;
+    margin: 0 auto;
+    font-family: var(--mono);
+    font-size: 0.93rem;
+  }
+  table.matrix td {
+    padding: 0.3rem 0.7rem;
+    text-align: center;
+  }
+  .matrix-fence {
+    display: inline-block;
+    font-size: 2.5rem;
+    line-height: 1;
+    vertical-align: middle;
+    color: #333;
+    font-weight: 200;
+  }
+
+  /* Section divider */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.4rem;
+    margin: 2.5rem 0 1.5rem;
+  }
+
+  .compulsory-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    background: var(--ink);
+    color: white;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-left: 0.5rem;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--rule);
+    font-size: 0.85rem;
+    color: #888;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="exam-code">BCS-012 · December 2025 · IGNOU BCA (Revised)</div>
+    <h1>Basic Mathematics — Complete Solutions</h1>
+    <div class="sub">Time: 3 Hours &nbsp;|&nbsp; Maximum Marks: 100 &nbsp;|&nbsp; Q1 Compulsory + Any 3 from Q2–Q5</div>
+    <div class="student-name">Kartik</div>
+  </div>
+
+  <!-- ═══════════════ QUESTION 1 ═══════════════ -->
+  <div class="section-title">Question 1 <span class="compulsory-tag">COMPULSORY</span></div>
+
+  <!-- 1(a) Determinant -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">1(a)</span>
+      <span class="q-title">Show that the given 3×3 determinant = 4a²b²c²</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Given</span>
+        <div>
+          We need to show:<br>
+          <div class="math">| −a²   ab   ac |
+|  ba  −b²   bc | = 4a²b²c²
+|  ca   cb  −c² |</div>
+        </div>
+      </li>
+      <li><span class="step-num">Step 1</span>
+        <div>Take common factors out of each row:<br>
+        Row 1: factor out <strong>a</strong>, Row 2: factor out <strong>b</strong>, Row 3: factor out <strong>c</strong>
+        <div class="math">= abc · | −a   b   c |
+        |  a  −b   c |
+        |  a   b  −c |</div>
+        </div>
+      </li>
+      <li><span class="step-num">Step 2</span>
+        <div>Now take common from columns: Col 1: factor <strong>a</strong>, Col 2: factor <strong>b</strong>, Col 3: factor <strong>c</strong>
+        <div class="math">= abc · abc · | −1   1   1 |
+              |  1  −1   1 |
+              |  1   1  −1 |</div>
+        = a²b²c² · D
+        </div>
+      </li>
+      <li><span class="step-num">Step 3</span>
+        <div>Evaluate D using R₁ → R₁+R₂, then expand:
+        <div class="math">D = | −1  1   1 |
+    |  1 −1   1 |
+    |  1  1  −1 |
+
+R₁ ← R₁ + R₂:
+D = |  0   0   2 |
+    |  1  −1   1 |
+    |  1   1  −1 |
+
+Expand along R₁:
+D = 2 · |1  −1| = 2·(1+1) = 2·2 = 4
+        |1   1|</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">∴ Determinant = a²b²c² × 4 = 4a²b²c² ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 1(b) Matrix A²=5A -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">1(b)</span>
+      <span class="q-title">If A = [[-1,-2],[3,6]], show A² = 5A</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Given</span>
+        <div><div class="math">A = | −1  −2 |
+    |  3   6 |</div></div>
+      </li>
+      <li><span class="step-num">Step 1</span>
+        <div>Compute A² = A × A:
+        <div class="math">A² = | −1  −2 | × | −1  −2 |
+     |  3   6 |   |  3   6 |
+
+A²[1,1] = (−1)(−1)+(−2)(3) = 1−6 = −5
+A²[1,2] = (−1)(−2)+(−2)(6) = 2−12 = −10
+A²[2,1] = (3)(−1)+(6)(3)   = −3+18 = 15
+A²[2,2] = (3)(−2)+(6)(6)   = −6+36 = 30
+
+        A² = | −5  −10 |
+             | 15   30 |</div>
+        </div>
+      </li>
+      <li><span class="step-num">Step 2</span>
+        <div>Compute 5A:
+        <div class="math">5A = 5 × | −1  −2 | = | −5  −10 |
+         |  3   6 |   | 15   30 |</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">A² = 5A ✓ (Both matrices are identical)</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 1(c) Mathematical Induction -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">1(c)</span>
+      <span class="q-title">PMI: 1 + 3 + … + (2n−1) = n²</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">P(n)</span><div>Let P(n): 1 + 3 + 5 + … + (2n−1) = n²</div></li>
+      <li><span class="step-num">Base</span>
+        <div>For n = 1: LHS = 1, RHS = 1² = 1. ✓ P(1) is true.</div>
+      </li>
+      <li><span class="step-num">Assume</span>
+        <div>Assume P(k) is true:
+        <div class="math">1 + 3 + … + (2k−1) = k²  … (*)
+</div></div>
+      </li>
+      <li><span class="step-num">Prove P(k+1)</span>
+        <div>Add the next term (2(k+1)−1) = (2k+1) to both sides of (*):
+        <div class="math">1 + 3 + … + (2k−1) + (2k+1)
+= k² + (2k+1)
+= k² + 2k + 1
+= (k+1)²</div>
+        This is exactly P(k+1): sum of first (k+1) odd numbers = (k+1)²
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">By PMI, P(n) is true for all n ∈ ℕ ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 1(d) AP -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">1(d)</span>
+      <span class="q-title">m·aₘ = n·aₙ ⟹ a(m+n) = 0</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Setup</span>
+        <div>Let first term = a, common difference = d. Then:
+        <div class="math">aₘ = a + (m−1)d
+aₙ = a + (n−1)d</div></div>
+      </li>
+      <li><span class="step-num">Given</span>
+        <div>
+        <div class="math">m·aₘ = n·aₙ
+m[a + (m−1)d] = n[a + (n−1)d]
+ma + m(m−1)d = na + n(n−1)d
+a(m−n) + d[m(m−1) − n(n−1)] = 0
+a(m−n) + d[m²−m − n²+n] = 0
+a(m−n) + d[(m²−n²) − (m−n)] = 0
+a(m−n) + d[(m−n)(m+n) − (m−n)] = 0
+(m−n)[a + d(m+n−1)] = 0</div>
+        </div>
+      </li>
+      <li><span class="step-num">Conclude</span>
+        <div>Since m ≠ n, we have (m−n) ≠ 0, so:
+        <div class="math">a + d(m+n−1) = 0</div>
+        But the (m+n)th term is:
+        <div class="math">a(m+n) = a + (m+n−1)d = 0</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">∴ (m+n)th term of the A.P. = 0 ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 1(e) Complex Numbers -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">1(e)</span>
+      <span class="q-title">|z − i| = |z + i| ⟹ Im(z) = 0</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Let</span><div>z = x + iy, where x, y ∈ ℝ</div></li>
+      <li><span class="step-num">Compute</span>
+        <div>
+        <div class="math">z − i = x + iy − i = x + i(y−1)
+z + i = x + iy + i = x + i(y+1)
+
+|z − i|² = x² + (y−1)²
+|z + i|² = x² + (y+1)²</div>
+        </div>
+      </li>
+      <li><span class="step-num">Apply condition</span>
+        <div>
+        <div class="math">|z − i| = |z + i|
+⟹ |z − i|² = |z + i|²
+⟹ x² + (y−1)² = x² + (y+1)²
+⟹ y² − 2y + 1 = y² + 2y + 1
+⟹ −2y = 2y
+⟹ 4y = 0
+⟹ y = 0</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">Im(z) = y = 0 ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 1(f) Cubic Equation -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">1(f)</span>
+      <span class="q-title">Roots of x³ − 13x² + 15x + 189 = 0 (one exceeds other by 2, all integers)</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Let roots</span>
+        <div>Let the three roots be α−2, α, and β (one pair differs by 2).<br>
+        <em>Actually:</em> Let the roots be α, α+2, γ (two roots differ by 2).</div>
+      </li>
+      <li><span class="step-num">Vieta's</span>
+        <div>
+        <div class="math">Sum:    α + (α+2) + γ = 13  ⟹  2α + γ = 11  … (i)
+Product: α(α+2)γ = −189        … (ii)
+Sum of pairs: α(α+2) + αγ + (α+2)γ = 15  … (iii)</div>
+        </div>
+      </li>
+      <li><span class="step-num">Solve</span>
+        <div>From (i): γ = 11 − 2α. Substitute into (ii):
+        <div class="math">α(α+2)(11−2α) = −189
+
+Try α = 7: 7 × 9 × (11−14) = 7×9×(−3) = −189 ✓</div>
+        </div>
+      </li>
+      <li><span class="step-num">Roots</span>
+        <div>
+        <div class="math">α = 7,  α+2 = 9,  γ = 11−14 = −3
+
+Roots: 7, 9, −3
+
+Verify: 7+9+(−3) = 13 ✓
+        7×9×(−3) = −189 ✓</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">The roots are −3, 7, and 9 ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 1(g) Integration -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">1(g)</span>
+      <span class="q-title">Evaluate I = ∫ x³/(x+1)² dx</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Substitute</span>
+        <div>Let t = x + 1, so x = t − 1, dx = dt:
+        <div class="math">I = ∫ (t−1)³ / t² dt</div>
+        </div>
+      </li>
+      <li><span class="step-num">Expand</span>
+        <div>
+        <div class="math">(t−1)³ = t³ − 3t² + 3t − 1
+
+I = ∫ (t³ − 3t² + 3t − 1) / t² dt
+  = ∫ (t − 3 + 3/t − 1/t²) dt</div>
+        </div>
+      </li>
+      <li><span class="step-num">Integrate</span>
+        <div>
+        <div class="math">I = t²/2 − 3t + 3 ln|t| + 1/t + C</div>
+        </div>
+      </li>
+      <li><span class="step-num">Back-substitute</span>
+        <div>Replace t = x+1:
+        <div class="math">I = (x+1)²/2 − 3(x+1) + 3 ln|x+1| + 1/(x+1) + C</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">I = (x+1)²/2 − 3(x+1) + 3 ln|x+1| + 1/(x+1) + C ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 1(h) Rhombus diagonals -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">1(h)</span>
+      <span class="q-title">Show diagonals of a rhombus are perpendicular</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Setup</span>
+        <div>Let rhombus ABCD with all sides = a. Place it with:
+        <div class="math">A = (0,0), B = (a,0), C = (a+p, q), D = (p, q)
+where p² + q² = a² (all sides equal)</div>
+        </div>
+      </li>
+      <li><span class="step-num">Vector method</span>
+        <div>Use vectors. Let position vectors of vertices be A, B, C, D with AB = BC = CD = DA = a.
+        <div class="math">Let AB⃗ = b⃗  and  AD⃗ = d⃗  with |b⃗| = |d⃗| = a
+
+Diagonal AC⃗ = b⃗ + d⃗
+Diagonal BD⃗ = d⃗ − b⃗</div>
+        </div>
+      </li>
+      <li><span class="step-num">Dot product</span>
+        <div>
+        <div class="math">AC⃗ · BD⃗ = (b⃗ + d⃗) · (d⃗ − b⃗)
+         = |d⃗|² − |b⃗|²
+         = a² − a²
+         = 0</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">Since AC⃗ · BD⃗ = 0, the diagonals are perpendicular ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════ QUESTION 2 ═══════════════ -->
+  <div class="section-title">Question 2</div>
+
+  <!-- 2(a) HP -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">2(a)</span>
+      <span class="q-title">10th term of H.P.: 1/5, 1/11, 1/17, 1/23, …</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Convert</span>
+        <div>Reciprocals form an A.P.: 5, 11, 17, 23, …</div>
+      </li>
+      <li><span class="step-num">AP terms</span>
+        <div>
+        <div class="math">a = 5,  d = 11 − 5 = 6
+T₁₀ (of A.P.) = a + (10−1)d = 5 + 9×6 = 5 + 54 = 59</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">10th term of H.P. = 1/59 ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 2(b) Cube roots of unity -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">2(b)</span>
+      <span class="q-title">x=a+b, y=aω+bω², z=aω²+bω ⟹ xyz = a³+b³</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Properties</span>
+        <div>ω is a primitive cube root of unity: <code>1 + ω + ω² = 0</code> and <code>ω³ = 1</code></div>
+      </li>
+      <li><span class="step-num">Compute xy</span>
+        <div>
+        <div class="math">xy = (a+b)(aω+bω²)
+   = a²ω + abω² + abω + b²ω³
+   = a²ω + ab(ω²+ω) + b²
+   = a²ω + ab(−1) + b²        [since ω+ω² = −1]
+   = a²ω − ab + b²</div>
+        </div>
+      </li>
+      <li><span class="step-num">Compute xyz</span>
+        <div>
+        <div class="math">xyz = (a²ω − ab + b²)(aω²+bω)
+    = a³ω³ + a²bω² − a²bω³ − ab²ω − ab²ω² + b³ω... 
+
+Alternatively, use the factorization identity:
+x·y·z = (a+b)(aω+bω²)(aω²+bω)
+
+Note: (aω+bω²)(aω²+bω) = a²ω³ + abω² + abω⁴ + b²ω³
+= a²(1) + ab(ω² + ω) + b²(1)
+= a² + ab(−1) + b²
+= a² − ab + b²
+
+∴ xyz = (a+b)(a²−ab+b²) = a³+b³</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">xyz = a³ + b³ ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 2(c) Direction cosines -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">2(c)</span>
+      <span class="q-title">Direction cosines of line joining (0,1,−1) and (3,2,1)</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Direction ratios</span>
+        <div>
+        <div class="math">DR = (3−0, 2−1, 1−(−1)) = (3, 1, 2)</div>
+        </div>
+      </li>
+      <li><span class="step-num">Magnitude</span>
+        <div>
+        <div class="math">|DR| = √(3² + 1² + 2²) = √(9+1+4) = √14</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">Direction cosines: l = 3/√14, m = 1/√14, n = 2/√14 ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 2(d) Differentiation -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">2(d)</span>
+      <span class="q-title">y = (eˣ+e⁻ˣ)/(eˣ−e⁻ˣ), find dy/dx</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Simplify</span>
+        <div>y = cosh(x)/sinh(x) = coth(x). But we use quotient rule directly.</div>
+      </li>
+      <li><span class="step-num">Quotient rule</span>
+        <div>Let u = eˣ+e⁻ˣ, v = eˣ−e⁻ˣ, then u' = eˣ−e⁻ˣ, v' = eˣ+e⁻ˣ
+        <div class="math">dy/dx = (u'v − uv') / v²
+= [(eˣ−e⁻ˣ)(eˣ−e⁻ˣ) − (eˣ+e⁻ˣ)(eˣ+e⁻ˣ)] / (eˣ−e⁻ˣ)²
+= [(eˣ−e⁻ˣ)² − (eˣ+e⁻ˣ)²] / (eˣ−e⁻ˣ)²</div>
+        </div>
+      </li>
+      <li><span class="step-num">Numerator</span>
+        <div>
+        <div class="math">(eˣ−e⁻ˣ)² − (eˣ+e⁻ˣ)²
+= [e²ˣ − 2 + e⁻²ˣ] − [e²ˣ + 2 + e⁻²ˣ]
+= −4</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">dy/dx = −4 / (eˣ−e⁻ˣ)² ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════ QUESTION 3 ═══════════════ -->
+  <div class="section-title">Question 3</div>
+
+  <!-- 3(a) Differentiation log -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">3(a)</span>
+      <span class="q-title">y = ln[eˣ·((x−2)/(x+2))^(3/4)], show dy/dx = (x²−1)/(x²−4)</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Simplify</span>
+        <div>
+        <div class="math">y = ln[eˣ] + ln[((x−2)/(x+2))^(3/4)]
+y = x + (3/4)·ln[(x−2)/(x+2)]
+y = x + (3/4)[ln(x−2) − ln(x+2)]</div>
+        </div>
+      </li>
+      <li><span class="step-num">Differentiate</span>
+        <div>
+        <div class="math">dy/dx = 1 + (3/4)[1/(x−2) − 1/(x+2)]
+= 1 + (3/4)·[(x+2−x+2)/((x−2)(x+2))]
+= 1 + (3/4)·[4/(x²−4)]
+= 1 + 3/(x²−4)
+= (x²−4+3)/(x²−4)
+= (x²−1)/(x²−4)</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">dy/dx = (x²−1)/(x²−4) ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 3(b) Increasing/Decreasing -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">3(b)</span>
+      <span class="q-title">f(x) = 3x^(5/2) − 5x^(3/2), x > 0 — increasing/decreasing intervals</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Differentiate</span>
+        <div>
+        <div class="math">f'(x) = 3·(5/2)x^(3/2) − 5·(3/2)x^(1/2)
+= (15/2)x^(3/2) − (15/2)x^(1/2)
+= (15/2)x^(1/2) [x − 1]</div>
+        </div>
+      </li>
+      <li><span class="step-num">Sign analysis</span>
+        <div>For x > 0: x^(1/2) > 0 always, and (15/2) > 0.
+        So sign of f'(x) depends on (x − 1):
+        <div class="math">x − 1 > 0  ⟹  x > 1  ⟹  f'(x) > 0  (increasing)
+x − 1 < 0  ⟹  0 < x < 1  ⟹  f'(x) < 0  (decreasing)</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">
+          (i) f is INCREASING on (1, ∞)<br>
+          (ii) f is DECREASING on (0, 1) ✓
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 3(c) Integration -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">3(c)</span>
+      <span class="q-title">Evaluate ∫(3ˣ + 2ˣ)/6ˣ dx</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Split</span>
+        <div>
+        <div class="math">∫(3ˣ + 2ˣ)/6ˣ dx = ∫[3ˣ/6ˣ + 2ˣ/6ˣ] dx
+= ∫[(3/6)ˣ + (2/6)ˣ] dx
+= ∫[(1/2)ˣ + (1/3)ˣ] dx</div>
+        </div>
+      </li>
+      <li><span class="step-num">Integrate</span>
+        <div>Using ∫aˣ dx = aˣ/ln(a) + C:
+        <div class="math">= (1/2)ˣ/ln(1/2) + (1/3)ˣ/ln(1/3) + C
+= −(1/2)ˣ/ln(2) − (1/3)ˣ/ln(3) + C</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">I = −(1/2)ˣ/ln 2 − (1/3)ˣ/ln 3 + C ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 3(d) Unit vector -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">3(d)</span>
+      <span class="q-title">a⃗ = 4î+ĵ+3k̂, b⃗ = −2î+ĵ−2k̂ — unit vector perpendicular to both</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Cross product</span>
+        <div>
+        <div class="math">a⃗ × b⃗ = | î   ĵ   k̂ |
+          | 4   1   3 |
+          |−2   1  −2 |
+
+= î(1·(−2) − 3·1) − ĵ(4·(−2) − 3·(−2)) + k̂(4·1 − 1·(−2))
+= î(−2−3) − ĵ(−8+6) + k̂(4+2)
+= −5î + 2ĵ + 6k̂</div>
+        </div>
+      </li>
+      <li><span class="step-num">Magnitude</span>
+        <div>
+        <div class="math">|a⃗ × b⃗| = √(25 + 4 + 36) = √65</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">Unit vector = (−5î + 2ĵ + 6k̂)/√65 ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════ QUESTION 4 ═══════════════ -->
+  <div class="section-title">Question 4</div>
+
+  <!-- 4(a) Inequality -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">4(a)</span>
+      <span class="q-title">Solve: 9/(x−3) &lt; 5, x ∈ ℝ</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Rearrange</span>
+        <div>
+        <div class="math">9/(x−3) − 5 < 0
+[9 − 5(x−3)] / (x−3) < 0
+[9 − 5x + 15] / (x−3) < 0
+(24 − 5x) / (x−3) < 0</div>
+        </div>
+      </li>
+      <li><span class="step-num">Critical points</span>
+        <div>24 − 5x = 0 ⟹ x = 24/5 = 4.8; and x − 3 = 0 ⟹ x = 3</div>
+      </li>
+      <li><span class="step-num">Sign chart</span>
+        <div>
+        <div class="math">Intervals: (−∞,3), (3, 24/5), (24/5, ∞)
+
+x < 3:        (24−5x)>0, (x−3)<0 ⟹ fraction < 0  ✓
+3 < x < 24/5: (24−5x)>0, (x−3)>0 ⟹ fraction > 0  ✗
+x > 24/5:     (24−5x)<0, (x−3)>0 ⟹ fraction < 0  ✓</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">Solution: x ∈ (−∞, 3) ∪ (24/5, +∞) ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 4(b) Complex number -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">4(b)</span>
+      <span class="q-title">(a−ib)(x+iy) = (a²+b²)i — find x, y</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Solve for x+iy</span>
+        <div>
+        <div class="math">x + iy = (a²+b²)i / (a−ib)
+
+Multiply numerator & denominator by (a+ib):
+= (a²+b²)i·(a+ib) / [(a−ib)(a+ib)]
+= (a²+b²)i·(a+ib) / (a²+b²)
+= i(a+ib)
+= ai + i²b
+= ai − b
+= −b + ai</div>
+        </div>
+      </li>
+      <li><span class="step-num">Compare</span>
+        <div>
+        <div class="math">x + iy = −b + ai
+∴ x = −b,  y = a</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">x = −b and y = a ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 4(c) Cramer's Rule -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">4(c)</span>
+      <span class="q-title">Cramer's Rule: 2x−y+z=4, 3x−y=5, 2y−z=1</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Matrix form</span>
+        <div>
+        <div class="math">A = | 2  −1   1 |    b = | 4 |
+    | 3  −1   0 |        | 5 |
+    | 0   2  −1 |        | 1 |</div>
+        </div>
+      </li>
+      <li><span class="step-num">det(A)</span>
+        <div>
+        <div class="math">D = 2[(−1)(−1)−0·2] − (−1)[3(−1)−0·0] + 1[3·2−(−1)·0]
+= 2[1] + 1[−3] + 1[6]
+= 2 − 3 + 6 = 5</div>
+        </div>
+      </li>
+      <li><span class="step-num">D₁ (replace col 1)</span>
+        <div>
+        <div class="math">D₁ = | 4  −1   1 |
+     | 5  −1   0 |
+     | 1   2  −1 |
+= 4[(−1)(−1)−0·2] −(−1)[5(−1)−0·1] +1[5·2−(−1)·1]
+= 4[1] +1[−5] +1[11]
+= 4−5+11 = 10</div>
+        </div>
+      </li>
+      <li><span class="step-num">D₂ (replace col 2)</span>
+        <div>
+        <div class="math">D₂ = | 2   4   1 |
+     | 3   5   0 |
+     | 0   1  −1 |
+= 2[5(−1)−0·1] −4[3(−1)−0·0] +1[3·1−5·0]
+= 2[−5] −4[−3] +1[3]
+= −10+12+3 = 5</div>
+        </div>
+      </li>
+      <li><span class="step-num">D₃ (replace col 3)</span>
+        <div>
+        <div class="math">D₃ = | 2  −1   4 |
+     | 3  −1   5 |
+     | 0   2   1 |
+= 2[(−1)(1)−5·2] −(−1)[3·1−5·0] +4[3·2−(−1)·0]
+= 2[−11] +1[3] +4[6]
+= −22+3+24 = 5</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">x = D₁/D = 10/5 = 2, &nbsp; y = D₂/D = 5/5 = 1, &nbsp; z = D₃/D = 5/5 = 1 ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 4(d) AB=BA=6I and A⁻¹ -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">4(d)</span>
+      <span class="q-title">Show AB = BA = 6I₃ and find A⁻¹</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Given</span>
+        <div>
+        <div class="math">A = |  2   2  −4 |    B = | 1  −1   0 |
+    | −4   2  −4 |        | 2   3   4 |
+    |  2  −1   5 |        | 0   1   2 |</div>
+        </div>
+      </li>
+      <li><span class="step-num">Compute AB</span>
+        <div>
+        <div class="math">AB[1,1]=2(1)+2(2)+(−4)(0)=2+4=6
+AB[1,2]=2(−1)+2(3)+(−4)(1)=−2+6−4=0
+AB[1,3]=2(0)+2(4)+(−4)(2)=0+8−8=0
+AB[2,1]=(−4)(1)+2(2)+(−4)(0)=−4+4=0
+AB[2,2]=(−4)(−1)+2(3)+(−4)(1)=4+6−4=6
+AB[2,3]=(−4)(0)+2(4)+(−4)(2)=0+8−8=0
+AB[3,1]=2(1)+(−1)(2)+5(0)=2−2=0
+AB[3,2]=2(−1)+(−1)(3)+5(1)=−2−3+5=0
+AB[3,3]=2(0)+(−1)(4)+5(2)=0−4+10=6
+
+        AB = | 6  0  0 |
+             | 0  6  0 | = 6I₃  ✓
+             | 0  0  6 |</div>
+        </div>
+      </li>
+      <li><span class="step-num">Find A⁻¹</span>
+        <div>Since AB = 6I₃, we have A·(B/6) = I₃, so:
+        <div class="math">A⁻¹ = B/6 = (1/6)·| 1  −1   0 |
+              | 2   3   4 |
+              | 0   1   2 |</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">A⁻¹ = (1/6)·B ✓ (Similarly BA = 6I₃ can be verified by direct multiplication)</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════ QUESTION 5 ═══════════════ -->
+  <div class="section-title">Question 5</div>
+
+  <!-- 5(a) PMI inequality -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">5(a)</span>
+      <span class="q-title">PMI: 1 + 1/2 + 1/2² + … + 1/2ⁿ &lt; 2</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">P(n)</span><div>P(n): 1 + 1/2 + 1/4 + … + 1/2ⁿ &lt; 2</div></li>
+      <li><span class="step-num">Base n=1</span>
+        <div>LHS = 1 + 1/2 = 3/2 &lt; 2 ✓</div>
+      </li>
+      <li><span class="step-num">Assume P(k)</span>
+        <div>
+        <div class="math">1 + 1/2 + … + 1/2ᵏ < 2  … (*)</div>
+        </div>
+      </li>
+      <li><span class="step-num">P(k+1)</span>
+        <div>Note the sum is a geometric series with ratio 1/2:
+        <div class="math">S = 1 + 1/2 + … + 1/2ⁿ = (1 − (1/2)^(n+1))/(1−1/2) = 2[1 − 1/2^(n+1)] = 2 − 1/2ⁿ
+
+For P(k+1): S = 2 − 1/2^(k+1) < 2  (since 1/2^(k+1) > 0)</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">By PMI, 1 + 1/2 + … + 1/2ⁿ &lt; 2 for all n ∈ ℕ ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 5(b) Quadratic equation -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">5(b)</span>
+      <span class="q-title">Quadratic with real coefficients, one root = −2 + 3i</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Complex conjugate</span>
+        <div>Since coefficients are real, the other root = −2 − 3i (complex conjugate).</div>
+      </li>
+      <li><span class="step-num">Sum & Product</span>
+        <div>
+        <div class="math">Sum of roots = (−2+3i) + (−2−3i) = −4
+Product of roots = (−2+3i)(−2−3i) = (−2)²+(3)² = 4+9 = 13</div>
+        </div>
+      </li>
+      <li><span class="step-num">Equation</span>
+        <div>
+        <div class="math">x² − (sum)x + (product) = 0
+x² − (−4)x + 13 = 0
+x² + 4x + 13 = 0</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">x² + 4x + 13 = 0 ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 5(c) Scalar triple product -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">5(c)</span>
+      <span class="q-title">a⃗=−î+ĵ+2k̂, b⃗=2î−ĵ+k̂, c⃗=3î−ĵ+2k̂ — find (a⃗×b⃗)·c⃗</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">a⃗ × b⃗</span>
+        <div>
+        <div class="math">a⃗ × b⃗ = | î   ĵ   k̂ |
+          |−1   1   2 |
+          | 2  −1   1 |
+
+= î(1·1 − 2·(−1)) − ĵ((−1)·1 − 2·2) + k̂((−1)(−1) − 1·2)
+= î(1+2) − ĵ(−1−4) + k̂(1−2)
+= 3î + 5ĵ − k̂</div>
+        </div>
+      </li>
+      <li><span class="step-num">Dot with c⃗</span>
+        <div>
+        <div class="math">(a⃗ × b⃗)·c⃗ = (3î + 5ĵ − k̂)·(3î − ĵ + 2k̂)
+= 3(3) + 5(−1) + (−1)(2)
+= 9 − 5 − 2 = 2</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">(a⃗ × b⃗)·c⃗ = 2 ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 5(d) LPP -->
+  <div class="question-block">
+    <div class="q-header">
+      <span class="q-num">5(d)</span>
+      <span class="q-title">Maximize P = 5x + 2y subject to constraints</span>
+      <span class="marks">5 marks</span>
+    </div>
+    <ul class="steps">
+      <li><span class="step-num">Constraints</span>
+        <div>
+        <div class="math">10x + 2y ≥ 2100      … (i)
+x + y/2 ≤ 600        … (ii)  i.e. 2x + y ≤ 1200
+y ≤ 800              … (iii)
+x ≥ 0, y ≥ 0</div>
+        </div>
+      </li>
+      <li><span class="step-num">Corner points</span>
+        <div>Find vertices of the feasible region:
+        <div class="math">From (i): 10x + 2y = 2100 and (ii): 2x + y = 1200
+  Multiply (ii) by 2: 4x + 2y = 2400
+  Subtract (i): −6x = 300 ⟹ x = −50 (not feasible)
+
+Try (i) with y=800: 10x + 1600 = 2100 ⟹ x = 50 → point (50, 800)
+Try (ii) with y=800: 2x+800=1200 ⟹ x=200 → point (200, 800)
+Try (ii) with y=0: 2x=1200 ⟹ x=600 → (600, 0)
+Try (i) with y=0: 10x=2100 ⟹ x=210 → (210, 0)</div>
+        </div>
+      </li>
+      <li><span class="step-num">Evaluate P</span>
+        <div>
+        <div class="math">At (50, 800):  P = 5(50)+2(800)  = 250+1600 = 1850
+At (200, 800): P = 5(200)+2(800) = 1000+1600 = 2600
+At (600, 0):   P = 5(600)+2(0)   = 3000+0    = 3000
+At (210, 0):   P = 5(210)+0      = 1050</div>
+        </div>
+      </li>
+      <li><span class="step-num">Result</span>
+        <div class="result">Maximum P = 3000 at x = 600, y = 0 ✓</div>
+        <div class="note">Note: Verify (600, 0) satisfies all constraints: 10(600)+0=6000≥2100 ✓; 2(600)+0=1200≤1200 ✓; 0≤800 ✓</div>
+      </li>
+    </ul>
+  </div>
+
+  <footer>
+    BCS-012 Basic Mathematics · December 2025 · All solutions worked step-by-step
+  </footer>
+
+</div>
+</body>
+</html>
